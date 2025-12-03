@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ruma Bai Student Portal</title>
+    
+    <style>
+        /*
+        * ----------------------------------------
+        * 1. Global Setup and Variables
+        * ----------------------------------------
+        */
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;900&display=swap');
+
+        :root {
+            --primary-color: #007bff; /* Blue for primary actions/accents */
+            --secondary-color: #343a40; /* Dark text/header */
+            --text-color: #495057; /* General text */
+            --bg-light: #f8f9fa; /* Light background for sections */
+            --bg-white: #ffffff; /* White background for cards/main content */
+            --border-color: #dee2e6;
+            --shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.1);
+
+            font-family: 'Inter', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+            background-color: var(--bg-light);
+            color: var(--text-color);
+        }
+
+        /* Container for content centering */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+
+        .section {
+            padding: 3rem 0;
+            min-height: 80vh; /* Ensures content fills screen space */
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--secondary-color);
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        h2 {
+            font-size: 1.75rem;
+            font-weight: 600;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 0.5rem;
+        }
+
+        /*
+        * ----------------------------------------
+        * 2. Header and Navigation (Navbar)
+        * ----------------------------------------
+        */
+        header {
+            background-color: var(--secondary-color);
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 60px;
+        }
+
+        .logo a {
+            color: var(--bg-light);
+            font-size: 1.5rem;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .nav-links a {
+            color: var(--bg-light);
+            text-decoration: none;
+            padding: 1rem 0.75rem;
+            transition: background-color 0.3s, color 0.3s;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        .nav-links a:hover {
+            background-color: #495057;
+            color: white;
+        }
+
+        /* Active link highlight */
+        .nav-links a:focus,
+        .nav-links a.active {
+            background-color: var(--primary-color);
+            color: var(--bg-white);
+        }
+
+        /* Mobile Menu (Hidden by default) */
+        .menu-toggle {
+            display: none;
+        }
+        
+        /*
+        * ----------------------------------------
+        * 3. Profile Section
+        * ----------------------------------------
+        */
+        .profile-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .profile-card {
+            background-color: var(--bg-white);
+            padding: 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            border: 1px solid var(--border-color);
+        }
+
+        .profile-card h3 {
+            font-size: 1.25rem;
+            color: var(--secondary-color);
+            border-bottom: 1px dotted var(--border-color);
+            padding-bottom: 0.5rem;
+            margin-top: 0;
+        }
+
+        .profile-card ul {
+            list-style-type: none;
+            padding: 0;
+        }
+
+        .profile-card ul li {
+            margin-bottom: 0.5rem;
+            padding-left: 1.25rem;
+            position: relative;
+        }
+        
+        .profile-card ul li::before {
+            content: '•';
+            color: var(--primary-color);
+            font-weight: bold;
+            display: inline-block;
+            width: 1em;
+            margin-left: -1em;
+        }
+
+        /*
+        * ----------------------------------------
+        * 4. Courses Section
+        * ----------------------------------------
+        */
+        .course-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .course-card {
+            background-color: var(--bg-white);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s;
+        }
+
+        .course-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .course-header {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 1rem 1.5rem;
+            font-size: 1.5rem;
+            font-weight: 600;
+        }
+
+        .course-body {
+            padding: 1.5rem;
+        }
+
+        .course-body p {
+            font-size: 0.95rem;
+            margin-bottom: 1rem;
+        }
+
+        .course-body a {
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        /*
+        * ----------------------------------------
+        * 5. Grades Section (Table)
+        * ----------------------------------------
+        */
+        .grades-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 2rem;
+            box-shadow: var(--shadow);
+            background-color: var(--bg-white);
+        }
+
+        .grades-table th, .grades-table td {
+            border: 1px solid var(--border-color);
+            padding: 0.75rem;
+            text-align: left;
+        }
+
+        .grades-table thead th {
+            background-color: var(--secondary-color);
+            color: white;
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+        }
+
+        .grades-table tbody tr:nth-child(even) {
+            background-color: var(--bg-light);
+        }
+
+        .grades-table tfoot td {
+            font-weight: 700;
+            background-color: #e9ecef;
+            color: var(--secondary-color);
+        }
+
+        /*
+        * ----------------------------------------
+        * 6. Feedback/Contact Forms
+        * ----------------------------------------
+        */
+        .form-card {
+            background-color: var(--bg-white);
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--secondary-color);
+        }
+
+        .form-group input[type="text"],
+        .form-group input[type="email"],
+        .form-group textarea {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            box-sizing: border-box;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            border-color: var(--primary-color);
+            outline: none;
+        }
+
+        .radio-group, .rate-group {
+            border: 1px solid var(--border-color);
+            padding: 1rem;
+            border-radius: 4px;
+            margin-top: 0.5rem;
+        }
+        
+        .radio-group label, .rate-group label {
+            display: inline-block;
+            margin-right: 1.5rem;
+            font-weight: 400;
+            color: var(--text-color);
+        }
+
+        .btn-submit {
+            display: block;
+            width: 100%;
+            padding: 0.75rem;
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .btn-submit:hover {
+            background-color: #0056b3;
+        }
+        
+        /* ----------------------------------------
+        * 7. Contact Section
+        * ----------------------------------------
+        */
+        .contact-info {
+            max-width: 500px;
+            margin: 2rem auto 0;
+            background-color: var(--bg-white);
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+        }
+
+        .contact-info p {
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+        }
+        
+        .contact-info strong {
+            color: var(--secondary-color);
+            margin-right: 0.5rem;
+        }
+
+        /*
+        * ----------------------------------------
+        * 8. Footer
+        * ----------------------------------------
+        */
+        footer {
+            background-color: var(--secondary-color);
+            color: #adb5bd;
+            text-align: center;
+            padding: 1rem 0;
+            font-size: 0.9rem;
+        }
+        
+        /*
+        * ----------------------------------------
+        * 9. Responsive Design (Mobile First)
+        * ----------------------------------------
+        */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none; /* Hide desktop menu */
+                flex-direction: column;
+                width: 100%;
+                background-color: var(--secondary-color);
+                position: absolute;
+                top: 60px;
+                left: 0;
+                box-shadow: var(--shadow);
+            }
+            
+            .nav-links a {
+                padding: 0.75rem 1rem;
+                border-top: 1px solid #495057;
+            }
+
+            .menu-toggle {
+                display: block; /* Show menu icon */
+                background: none;
+                border: none;
+                color: white;
+                font-size: 1.5rem;
+                cursor: pointer;
+            }
+            
+            /* Class to show menu on mobile */
+            .nav-links.show {
+                display: flex;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .section {
+                padding: 2rem 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header and Navigation -->
+    <header>
+        <div class="container">
+            <div class="logo"><a href="#home">Ruma Bai Student Portal</a></div>
+            
+            <button class="menu-toggle" id="menu-toggle" aria-label="Toggle navigation">☰</button>
+            
+            <ul class="nav-links" id="nav-links">
+                <li><a href="#home" class="active">Home</a></li>
+                <li><a href="#profile">Profile</a></li>
+                <li><a href="#courses">Courses</a></li>
+                <li><a href="#feedback">Feedback</a></li>
+                <li><a href="#grades">Grades</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <main>
+        <!-- Home Section -->
+        <section id="home" class="section">
+            <div class="container">
+                <h1>Welcome to My Student Portal</h1>
+                <p style="text-align: center; font-size: 1.1rem; max-width: 700px; margin: 0 auto; color: var(--secondary-color);">
+                    Welcome to my personal student portal. Here you can find information about my profile, courses, grades, and more.
+                </p>
+                <img src="" alt="">
+            </div>
+        </section>
+
+        <!-- Profile Section -->
+        <section id="profile" class="section" style="background-color: var(--bg-light);">
+            <div class="container">
+                <h1 style="color: var(--secondary-color);">My Profile</h1>
+                
+                <div class="profile-content">
+                    <div class="profile-card">
+                        <h3>Personal Information</h3>
+                        <p><strong>Name:</strong> Ruma Bai</p>
+                        <p><strong>Email:</strong> rumabai25@navgurukul.org</p>
+                        <p><strong>Phone:</strong> +91 9399328560</p>
+                    </div>
+
+                    <div class="profile-card">
+                        <h3>Hobbies</h3>
+                        <ul>
+                            <li>Reading books</li>
+                            <li>Playing football</li>
+                            <li>Watching movies</li>
+                            <li>Learning new programming languages</li>
+                        </ul>
+                    </div>
+
+                    <div class="profile-card">
+                        <h3>Goals</h3>
+                        <ul>
+                            <li>Become a full-stack web developer</li>
+                            <li>Build my own tech startup</li>
+                            <li>Contribute to open-source projects</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Courses Section -->
+        <section id="courses" class="section" style="background-color: var(--bg-white);">
+            <div class="container">
+                <h1 style="color: var(--secondary-color);">My Courses</h1>
+                
+                <div class="course-grid">
+                    
+                    <!-- Course Card: HTML -->
+                    <div class="course-card">
+                        <div class="course-header">HTML</div>
+                        <div class="course-body">
+                            <p>Create structure of web pages using tags, headings, links, images, tables, and forms.</p>
+                            <a href="#">Read More &rarr;</a>
+                        </div>
+                    </div>
+
+                    <!-- Course Card: CSS -->
+                    <div class="course-card">
+                        <div class="course-header" style="background-color: #dc3545;">CSS</div>
+                        <div class="course-body">
+                            <p>Design and style web pages using colors, fonts, layout, flexbox, and responsive design.</p>
+                            <a href="#" style="color: #dc3545;">Read More &rarr;</a>
+                        </div>
+                    </div>
+
+                    <!-- Course Card: JAVASCRIPT -->
+                    <div class="course-card">
+                        <div class="course-header" style="background-color: #ffc107; color: var(--secondary-color);">JAVASCRIPT</div>
+                        <div class="course-body">
+                            <p>Add interactivity using variables, functions, loops, events, and DOM manipulation.</p>
+                            <a href="#" style="color: #ffc107;">Read More &rarr;</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Grades Section -->
+        <section id="grades" class="section" style="background-color: var(--bg-light);">
+            <div class="container">
+                <h1 style="color: var(--secondary-color);">Student Grades</h1>
+                
+                <table class="grades-table">
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Hindi</th>
+                            <th>English</th>
+                            <th>Maths</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Ruma Bai</td>
+                            <td>75</td>
+                            <td>67</td>
+                            <td>70</td>
+                        </tr>
+                    </tbody>
+                    <tfoot>
+                        <tr>
+                            <td>Total Credits</td>
+                            <td colspan="3">212</td>
+                        </tr>
+                    </tfoot>
+                </table>
+            </div>
+        </section>
+
+        <!-- Feedback Section -->
+        <section id="feedback" class="section" style="background-color: var(--bg-white);">
+            <div class="container">
+                <h1 style="color: var(--secondary-color);">Feedback Page</h1>
+                
+                <form class="form-card">
+                    <div class="form-group">
+                        <label for="name">Name</label>
+                        <input type="text" id="feedback-name" name="name" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="feedback-email" name="email" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Did you find this website helpful?</label>
+                        <div class="radio-group">
+                            <label><input type="radio" name="helpful" value="yes" checked> Yes</label>
+                            <label><input type="radio" name="helpful" value="no"> No</label>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Rate the portal:</label>
+                        <div class="rate-group">
+                            <label><input type="radio" name="rating" value="Excellent" checked> Excellent</label>
+                            <label><input type="radio" name="rating" value="Good"> Good</label>
+                            <label><input type="radio" name="rating" value="Average"> Average</label>
+                            <label><input type="radio" name="rating" value="Poor"> Poor</label>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="feedback-text">Your Feedback</label>
+                        <textarea id="feedback-text" name="feedback" rows="4"></textarea>
+                    </div>
+                    
+                    <button type="submit" class="btn-submit">Submit</button>
+                </form>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="section" style="background-color: var(--bg-light);">
+            <div class="container">
+                <h1 style="color: var(--secondary-color);">Contact Us</h1>
+                <p style="text-align: center; margin-bottom: 2rem;">You can reach me through the following:</p>
+                
+                <div class="contact-info">
+                    <p><strong>Email:</strong> rumabai25@navgurukul.org</p>
+                    <p><strong>Phone:</strong> 9399328560</p>
+                    <p><strong>Address:</strong> Jashpur, Chhattisgarh, India</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            Created by Ruma Bai
+        </div>
+    </footer>
+
+    <!-- JavaScript for Menu Toggle (Essential for mobile responsiveness) -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const menuToggle = document.getElementById('menu-toggle');
+            const navLinks = document.getElementById('nav-links');
+            const links = navLinks.querySelectorAll('a');
+
+            // Toggle mobile menu visibility
+            menuToggle.addEventListener('click', () => {
+                navLinks.classList.toggle('show');
+            });
+
+            // Hide menu when a link is clicked (mobile view)
+            links.forEach(link => {
+                link.addEventListener('click', () => {
+                    if (navLinks.classList.contains('show')) {
+                        navLinks.classList.remove('show');
+                    }
+                });
+            });
+
+            // Simple active state manager based on hash
+            links.forEach(link => {
+                link.addEventListener('click', () => {
+                    // Remove active class from all
+                    links.forEach(l => l.classList.remove('active'));
+                    // Add active class to the clicked link
+                    link.classList.add('active');
+                });
+            });
+            
+            // Handle mock form submission
+            const form = document.querySelector('form');
+            form.addEventListener('submit', (e) => {
+                e.preventDefault();
+                // We are using alert() here for simplicity in this pure HTML demo.
+                alert("Thank you for your feedback! The form has been submitted (this is a mock submission).");
+                form.reset();
+            });
+
+        });
+    </script>
+</body>
+</html>
